@@ -11,14 +11,16 @@
 
 ## Table of contents
 
-- [1. Project overview](#1-project-overview)
-- [2. Experimental setup](#2-experimental-setup)
-- [3. Experiment 1 — Zero-shot vs few-shot prompting](#3-experiment-1--zero-shot-vs-few-shot-prompting)
-- [4. Experiment 2 — Direct vs step-by-step prompting](#4-experiment-2--direct-vs-step-by-step-prompting)
-- [5. Experiment 3 — Structured JSON output](#5-experiment-3--structured-json-output)
-- [6. Overall results](#6-overall-results)
-- [7. Limitations](#7-limitations)
-- [8. Conclusion](#8-conclusion)
+| No. | Section | Description |
+|:---:|---|---|
+| 01 | [Project overview](#1-project-overview) | Task purpose and scope |
+| 02 | [Experimental setup](#2-experimental-setup) | Model, platform and evaluation approach |
+| 03 | [Experiment 1 — Zero-shot vs few-shot prompting](#3-experiment-1--zero-shot-vs-few-shot-prompting) | Sentiment classification comparison |
+| 04 | [Experiment 2 — Direct vs step-by-step prompting](#4-experiment-2--direct-vs-step-by-step-prompting) | Multi-step mathematical reasoning |
+| 05 | [Experiment 3 — Structured JSON output](#5-experiment-3--structured-json-output) | Transaction extraction and JSON validation |
+| 06 | [Overall results](#6-overall-results) | Comparative results and key findings |
+| 07 | [Limitations](#7-limitations) | Evaluation constraints |
+| 08 | [Conclusion](#8-conclusion) | Summary of observations |
 
 ---
 
@@ -506,13 +508,39 @@ for a monthly subscription.
 
 **Actual output as captured in the conversation**
 
-```text
-[ { "name": "Rahul", "date": "2026-11-15", "amount": 2500, "purpose": "laptop
-repair" }, { "name": "Priya", "date": "2026-11-20", "amount": 1800, "purpose":
-"books" }, { "name": "Arjun", "date": "2026-11-22", "amount": 750, "purpose":
-"groceries" }, { "name": "Sneha", "date": "2026-12-01", "amount": 12000,
-"purpose": "college fees" }, { "name": "Karan", "date": "2026-11-25",
-"amount": 499, "purpose": "monthly subscription" } ]
+```json
+[
+  {
+    "name": "Rahul",
+    "date": "2026-11-15",
+    "amount": 2500,
+    "purpose": "laptop repair"
+  },
+  {
+    "name": "Priya",
+    "date": "2026-11-20",
+    "amount": 1800,
+    "purpose": "books"
+  },
+  {
+    "name": "Arjun",
+    "date": "2026-11-22",
+    "amount": 750,
+    "purpose": "groceries"
+  },
+  {
+    "name": "Sneha",
+    "date": "2026-12-01",
+    "amount": 12000,
+    "purpose": "college fees"
+  },
+  {
+    "name": "Karan",
+    "date": "2026-11-25",
+    "amount": 499,
+    "purpose": "monthly subscription"
+  }
+]
 ```
 
 **Evaluation:** All five transactions and all 20 field values matched the expected values. The copied text shown above contains line wrapping within the first purpose value, so the original Test A JSON syntax was not independently confirmed from a clear screenshot. Therefore, field-value accuracy is recorded as 100%, while syntax validation is recorded as unverified.
